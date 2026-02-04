@@ -82,6 +82,7 @@ namespace camera
         int GainAuto;
         bool SaturationEnable;
         int Saturation;
+        int BalanceWhiteAuto;
         int TriggerMode;
         int TriggerSource;
         int LineSelector;
@@ -105,6 +106,7 @@ namespace camera
         node.param("GainAuto", GainAuto, 2);
         node.param("SaturationEnable", SaturationEnable,true);
         node.param("Saturation", Saturation, 128);
+        node.param("BalanceWhiteAuto", BalanceWhiteAuto, 0);
         node.param("Offset_x", Offset_x, 0);
         node.param("Offset_y", Offset_y, 0);
         node.param("TriggerMode", TriggerMode, 1);
@@ -182,25 +184,17 @@ namespace camera
         // this->set(CAP_PROP_LINE_SELECTOR, LineSelector);
 
         //********** frame **********/
-        //白平衡 非自适应（给定参数0）
-        nRet = MV_CC_SetEnumValue(handle, "BalanceWhiteAuto", 0);
-        // //白平衡度
-        // int rgb[3] = {1742, 1024, 2371};
-        // for (int i = 0; i < 3; i++)
-        // {
-        //     //********** frame **********/
-
-        //     nRet = MV_CC_SetEnumValue(handle, "BalanceRatioSelector", i);
-        //     nRet = MV_CC_SetIntValue(handle, "BalanceRatio", rgb[i]);
-        // }
+        //白平衡
+        nRet = MV_CC_SetEnumValue(handle, "BalanceWhiteAuto", BalanceWhiteAuto);
         if (MV_OK == nRet)
         {
-            printf("set BalanceRatio OK! value=%f\n",0.0 );
+            printf("set BalanceWhiteAuto OK! value=%d\n", BalanceWhiteAuto);
         }
         else
         {
-            printf("Set BalanceRatio Failed! nRet = [%x]\n\n", nRet);
+            printf("Set BalanceWhiteAuto Failed! nRet = [%x]\n\n", nRet);
         }
+
         this->set(CAP_PROP_SATURATION_ENABLE, SaturationEnable);
         if (SaturationEnable)
             this->set(CAP_PROP_SATURATION, Saturation);
